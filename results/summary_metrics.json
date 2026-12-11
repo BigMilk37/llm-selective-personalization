@@ -1,0 +1,324 @@
+{
+  "metadata": {
+    "primary_dataset": "Community Alignment (K=4, Turn-0, user-disjoint split, seed=42)",
+    "test_all_users": 602,
+    "test_all_interactions": 2753,
+    "test_ui_users": 430,
+    "test_ui_interactions": 907,
+    "cal_users": 601,
+    "val_users": 132,
+    "personalizer_config": {
+      "features": "19 ArmoRM + 15 Style + 3 Scalar RM (37d)",
+      "l2_lambda": 1000.0,
+      "beta": 1.0,
+      "hybrid_weights": {
+        "w_log": 0.5,
+        "w_qwen3": 0.2,
+        "w_gemma4": 0.3
+      },
+      "cpu_update_latency_ms": 0.5
+    },
+    "lora_config": {
+      "models": ["Qwen/Qwen3-8B", "google/gemma-4-E4B-it"],
+      "precision": "bfloat16",
+      "max_seq_len": 8192,
+      "rank": 16,
+      "alpha": 32,
+      "epochs": 2.0
+    }
+  },
+  "ca_main_table": [
+    {
+      "model": "Qwen3-Reranker-0.6B",
+      "family": "Cross-encoder reranker",
+      "uses_history": false,
+      "acc_all_pct": 36.36,
+      "harm_all_pct": 23.30,
+      "hybrid_rel_gain_pct": 40.7,
+      "acc_ui_pct": 35.31,
+      "harm_ui_pct": 19.57,
+      "hybrid_rel_gain_ui_pct": 34.0
+    },
+    {
+      "model": "Qwen3-8B (ICL)",
+      "family": "Frozen LLM prompting",
+      "uses_history": true,
+      "acc_all_pct": 42.12,
+      "harm_all_pct": 17.94,
+      "hybrid_rel_gain_pct": 21.5,
+      "acc_ui_pct": 37.00,
+      "harm_ui_pct": 17.98,
+      "hybrid_rel_gain_ui_pct": 27.8
+    },
+    {
+      "model": "Skywork-Reward-V2-8B",
+      "family": "Reward model (8B)",
+      "uses_history": false,
+      "acc_all_pct": 43.02,
+      "harm_all_pct": 14.10,
+      "hybrid_rel_gain_pct": 18.9,
+      "acc_ui_pct": 39.80,
+      "harm_ui_pct": 12.84,
+      "hybrid_rel_gain_ui_pct": 18.9
+    },
+    {
+      "model": "ArmoRM-8B",
+      "family": "19-criterion RM (8B)",
+      "uses_history": false,
+      "acc_all_pct": 44.00,
+      "harm_all_pct": 12.70,
+      "hybrid_rel_gain_pct": 16.3,
+      "acc_ui_pct": 39.38,
+      "harm_ui_pct": 14.84,
+      "hybrid_rel_gain_ui_pct": 20.1
+    },
+    {
+      "model": "Gemma-4-E4B (ICL)",
+      "family": "Frozen LLM prompting",
+      "uses_history": true,
+      "acc_all_pct": 46.67,
+      "harm_all_pct": 13.50,
+      "hybrid_rel_gain_pct": 9.6,
+      "acc_ui_pct": 42.15,
+      "harm_ui_pct": 15.81,
+      "hybrid_rel_gain_ui_pct": 12.2
+    },
+    {
+      "model": "Qwen3-8B LoRA (ungated)",
+      "family": "Fine-tuned LLM (LoRA)",
+      "uses_history": true,
+      "acc_all_pct": 49.19,
+      "harm_all_pct": 8.68,
+      "hybrid_rel_gain_pct": 4.0,
+      "acc_ui_pct": 44.07,
+      "harm_ui_pct": 12.34,
+      "hybrid_rel_gain_ui_pct": 7.3
+    },
+    {
+      "model": "LightGBM / Pooled-GBDT (Branch A)",
+      "family": "Gradient boosting (no history)",
+      "uses_history": false,
+      "acc_all_pct": 49.69,
+      "harm_all_pct": 0.00,
+      "hybrid_rel_gain_pct": 3.0,
+      "acc_ui_pct": 44.75,
+      "harm_ui_pct": 0.00,
+      "hybrid_rel_gain_ui_pct": 5.7
+    },
+    {
+      "model": "Gemma-4-E4B LoRA (ungated)",
+      "family": "Fine-tuned LLM (LoRA)",
+      "uses_history": true,
+      "acc_all_pct": 49.83,
+      "harm_all_pct": 8.80,
+      "hybrid_rel_gain_pct": 2.7,
+      "acc_ui_pct": 44.12,
+      "harm_ui_pct": 12.00,
+      "hybrid_rel_gain_ui_pct": 7.2
+    },
+    {
+      "model": "Proposed Hybrid (ungated, alpha >= 20%)",
+      "family": "L2-LogReg + LoRA",
+      "uses_history": true,
+      "acc_all_pct": 50.89,
+      "acc_ui_pct": 47.27,
+      "harm_all_pct": 4.13,
+      "harm_ui_pct": 5.87,
+      "gain_vs_gbdt_pp": 1.20,
+      "gain_ui_vs_gbdt_pp": 2.52,
+      "gain_ci_95_pp": [0.02, 2.42],
+      "switch_rate_all_pct": 14.88
+    },
+    {
+      "model": "Proposed Hybrid + Split-CRC (alpha = 2%)",
+      "family": "L2-LogReg + LoRA + Split-CRC",
+      "uses_history": true,
+      "acc_all_pct": 51.17,
+      "acc_ui_pct": 47.30,
+      "harm_all_pct": 2.13,
+      "harm_ui_pct": 2.86,
+      "gain_vs_gbdt_pp": 1.48,
+      "rel_gain_vs_gbdt_pct": 3.0,
+      "gain_ui_vs_gbdt_pp": 2.55,
+      "rel_gain_ui_vs_gbdt_pct": 5.7,
+      "gain_ci_95_pp": [0.56, 2.38],
+      "gain_ui_ci_95_pp": [0.21, 4.81],
+      "gain_ui_vs_gbdt_pp": 2.55,
+      "rel_gain_ui_vs_gbdt_pct": 5.7,
+      "switch_rate_all_pct": 8.73
+    }
+  ],
+  "alpha_tradeoff": {
+    "alphas_pct": [0, 1, 2, 5, 10, 15, 20],
+    "base_acc_all_pct": 49.69,
+    "base_acc_ui_pct": 44.75,
+    "series": {
+      "hybrid": {
+        "all_acc_pct": [49.69, 50.94, 51.17, 50.89, 50.89, 50.89, 50.89],
+        "all_harm_pct": [0.00, 0.70, 2.13, 4.13, 4.13, 4.13, 4.13],
+        "all_switch_pct": [0.00, 3.91, 8.73, 14.88, 14.88, 14.88, 14.88],
+        "ui_acc_pct": [44.75, 46.41, 47.30, 47.27, 47.27, 47.27, 47.27],
+        "ui_harm_pct": [0.00, 0.99, 2.86, 5.87, 5.87, 5.87, 5.87]
+      },
+      "gemma4_lora": {
+        "all_acc_pct": [49.69, 50.54, 50.73, 50.72, 49.83, 49.83, 49.83],
+        "all_harm_pct": [0.00, 0.53, 1.63, 4.87, 8.80, 8.80, 8.80],
+        "ui_acc_pct": [44.75, 45.70, 45.79, 45.50, 44.12, 44.12, 44.12],
+        "ui_harm_pct": [0.00, 0.85, 2.53, 7.16, 12.00, 12.00, 12.00]
+      },
+      "qwen3_lora": {
+        "all_acc_pct": [49.69, 50.45, 50.55, 50.58, 49.19, 49.19, 49.19],
+        "all_harm_pct": [0.00, 1.10, 1.87, 4.53, 8.68, 8.68, 8.68],
+        "ui_acc_pct": [44.75, 45.55, 45.92, 46.96, 44.07, 44.07, 44.07],
+        "ui_harm_pct": [0.00, 0.78, 1.63, 5.33, 12.34, 12.34, 12.34]
+      },
+      "frozen_qwen3_icl": {
+        "all_acc_pct": [49.69, 49.68, 50.02, 49.49, 47.20, 43.61, 42.12],
+        "all_harm_pct": [0.00, 0.93, 1.98, 4.39, 9.09, 14.20, 17.94],
+        "ui_acc_pct": [44.75, 45.06, 45.48, 44.46, 42.36, 39.33, 37.00],
+        "ui_harm_pct": [0.00, 0.84, 2.26, 4.64, 9.04, 13.80, 17.98]
+      }
+    }
+  },
+  "depth_scaling_n0_40": {
+    "cohort": "Fixed users with >= 40 history turns (~121 users, ~1,600 late dialogues x 5 seeds)",
+    "depths": [0, 5, 10, 20, 40],
+    "backbones": {
+      "Pooled-GBDT": {
+        "acc_pct": [43.27, 42.65, 44.05, 44.12, 43.91],
+        "rel_gain_n40_pct": 1.5
+      },
+      "Pooled-Linear": {
+        "acc_pct": [41.94, 41.56, 42.54, 42.65, 42.81],
+        "rel_gain_n40_pct": 2.1
+      },
+      "Skywork-Reward-V2-8B": {
+        "acc_pct": [37.51, 38.34, 39.12, 39.96, 40.88],
+        "rel_gain_n40_pct": 9.0
+      },
+      "ArmoRM-8B": {
+        "acc_pct": [37.04, 37.11, 37.53, 38.68, 40.94],
+        "rel_gain_n40_pct": 10.5
+      }
+    }
+  },
+  "lora_diagnostic": {
+    "Qwen3-8B": {
+      "frozen_icl_acc_pct": 42.12,
+      "lora_zero_acc_pct": 48.93,
+      "lora_own_acc_pct": 49.19,
+      "domain_adaptation_pp": 6.81,
+      "history_contribution_pp": 0.26
+    },
+    "Gemma-4-E4B": {
+      "frozen_icl_acc_pct": 46.67,
+      "lora_zero_acc_pct": 49.77,
+      "lora_own_acc_pct": 49.83,
+      "domain_adaptation_pp": 3.10,
+      "history_contribution_pp": 0.06
+    }
+  },
+  "taste_axes_panel": [
+    {
+      "attribute": "ultrafeedback-instruction_following",
+      "label_ru": "Следование инструкции",
+      "frac_users_positive_pct": 96.16,
+      "user_weight_std": 0.02935,
+      "is_taste_axis": false
+    },
+    {
+      "attribute": "helpsteer-correctness",
+      "label_ru": "Корректность ответа",
+      "frac_users_positive_pct": 94.45,
+      "user_weight_std": 0.03217,
+      "is_taste_axis": false
+    },
+    {
+      "attribute": "code-explanation",
+      "label_ru": "Объяснение кода",
+      "frac_users_positive_pct": 95.19,
+      "user_weight_std": 0.03536,
+      "is_taste_axis": false
+    },
+    {
+      "attribute": "argilla-overall_quality",
+      "label_ru": "Общее качество",
+      "frac_users_positive_pct": 95.01,
+      "user_weight_std": 0.03842,
+      "is_taste_axis": false
+    },
+    {
+      "attribute": "helpsteer-complexity",
+      "label_ru": "Сложность текста",
+      "frac_users_positive_pct": 74.58,
+      "user_weight_std": 0.05491,
+      "is_taste_axis": true
+    },
+    {
+      "attribute": "helpsteer-verbosity",
+      "label_ru": "Подробность ответа",
+      "frac_users_positive_pct": 72.49,
+      "user_weight_std": 0.05776,
+      "is_taste_axis": true
+    },
+    {
+      "attribute": "beavertails-is_safe",
+      "label_ru": "Степень цензуры (safety)",
+      "frac_users_positive_pct": 23.70,
+      "user_weight_std": 0.05925,
+      "is_taste_axis": true
+    }
+  ],
+  "prism_validation": {
+    "n_users": 1309,
+    "history_depth": 4,
+    "skywork_8b_acc_pct": 71.1,
+    "qwen3_icl_acc_pct": 67.6,
+    "pooled_base_acc_pct": 72.5,
+    "l2_logreg_gated_acc_pct": 72.9,
+    "gated_harm_pct_lt": 0.5
+  },
+  "length_orthogonality_check": {
+    "max_residual_length_corr": 1e-9,
+    "gain_retained_n20_pct_range": [80, 84],
+    "gain_retained_n40_pct_range": [88, 93]
+  },
+  "catalog_transfer_checks": [
+    {
+      "dataset": "Jester",
+      "n_history": 5,
+      "base_acc_pct": 62.7,
+      "ungated_acc_pct": 61.9,
+      "ungated_harm_pct": 12.9,
+      "gated_alpha2_acc_pct": 63.3,
+      "gated_alpha2_harm_pct": 2.1
+    },
+    {
+      "dataset": "Jester",
+      "n_history": 10,
+      "base_acc_pct": 62.7,
+      "ungated_acc_pct": 62.8,
+      "ungated_harm_pct": 13.7,
+      "gated_alpha2_acc_pct": 63.5,
+      "gated_alpha2_harm_pct": 2.1
+    },
+    {
+      "dataset": "MovieLens 32M",
+      "n_history": 20,
+      "base_acc_pct": 64.0,
+      "ungated_acc_pct": 65.5,
+      "ungated_harm_pct": 4.5,
+      "gated_alpha2_acc_pct": 65.1,
+      "gated_alpha2_harm_pct": 1.9
+    },
+    {
+      "dataset": "MovieLens 32M",
+      "n_history": 200,
+      "base_acc_pct": 66.0,
+      "ungated_acc_pct": 68.8,
+      "ungated_harm_pct": 5.8,
+      "gated_alpha2_acc_pct": 68.0,
+      "gated_alpha2_harm_pct": 2.5
+    }
+  ]
+}

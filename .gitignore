@@ -1,0 +1,37 @@
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Raw & processed datasets, caches, checkpoints
+data/
+cache/
+checkpoints/
+adapters/
+*.npy
+*.npz
+*.parquet
+*.jsonl
+*.csv.gz
+*.safetensors
+*.pt
+*.bin
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.log
